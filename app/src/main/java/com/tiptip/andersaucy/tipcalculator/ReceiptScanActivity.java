@@ -1,5 +1,6 @@
 package com.tiptip.andersaucy.tipcalculator;
 
+import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
@@ -189,6 +190,15 @@ public class ReceiptScanActivity extends AppCompatActivity {
                 tipPercent = parseMoney(customTipInput, false);
             BigDecimal subtotal = parseMoney(subtotalInput, false);
             BigDecimal tax = parseMoney(taxInput, true);
+            if (rows.isEmpty()) {
+                Intent intent = new Intent(this, SecondActivity.class);
+                intent.putExtra(MainActivity.EXTRA_SUBTOTAL, subtotal.toPlainString());
+                intent.putExtra(MainActivity.EXTRA_TAX, tax.toPlainString());
+                intent.putExtra(MainActivity.EXTRA_TIP_PERCENT, tipPercent.toPlainString());
+                intent.putExtra(MainActivity.EXTRA_PEOPLE, people);
+                startActivity(intent);
+                return;
+            }
             BigDecimal[] weights = new BigDecimal[people];
             for (int i = 0; i < people; i++) weights[i] = BigDecimal.ZERO;
             for (ItemRow row : rows) {

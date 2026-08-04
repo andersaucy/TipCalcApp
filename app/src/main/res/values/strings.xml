@@ -6,9 +6,9 @@
     <string name="fifteen_tip">15% Tip</string>
     <string name="eighteen_tip">18% Tip</string>
     <string name="twenty_tip">20% Tip</string>
-    <string name="calculate">CALCULATE!</string>
-    <string name="instruction">Shared tax and tip per person</string>
-    <string name="next_activity">Calculate individual total →</string>
+    <string name="calculate">REVIEW BILL TOTAL</string>
+    <string name="instruction">Bill total with selected tip</string>
+    <string name="next_activity">Enter everyone’s orders →</string>
     <string name="addend">Shared tax + tip:</string>
     <string name="no_input">Missing input values</string>
     <string name="indiv_subtotal">Individual items:</string>
@@ -26,6 +26,13 @@
     <string name="item_three">Item 3</string>
     <string name="item_four">Item 4</string>
     <string name="you_owe">YOU OWE</string>
+    <string name="proportional_split">Split by what everyone ordered</string>
+    <string name="proportional_subtitle">Tax and tip are allocated in proportion to each person’s pre-tax order.</string>
+    <string name="bill_summary_values">Subtotal %1$s  •  Tax %2$s  •  Tip %3$s%%</string>
+    <string name="enter_person_subtotals">Pre-tax order subtotal for each person</string>
+    <string name="person_order_subtotal">Person %1$c’s orders</string>
+    <string name="orders_must_match">Entered orders total %1$s, but the receipt subtotal is %2$s. Include shared items so they match.</string>
+    <string name="everyone_owes">EVERYONE OWES</string>
     <string name="scan_receipt">Scan and split a receipt</string>
     <string name="scan_split">Scan &amp; split</string>
     <string name="scan_subtitle">Scan a receipt or enter the dollar amounts manually. Photos are optional.</string>
@@ -39,7 +46,7 @@
     <string name="preparing_ocr_retry">Preparing OCR support… retrying automatically. Manual fields are ready now.</string>
     <string name="scan_failed">Couldn’t read that image. Try a sharper, straighter photo.</string>
     <string name="scan_failed_detail">OCR couldn’t read this photo (%1$s). Manual calculation is still available below.</string>
-    <string name="values_found_no_items">Found receipt totals but no item rows. Review the fields and split equally.</string>
+    <string name="values_found_no_items">Found receipt totals but no item rows. Continue to enter what each person ordered.</string>
     <string name="no_values_found">No receipt values were recognized. Your manual fields were kept; enter any missing amounts below.</string>
     <string name="camera_failed">Couldn’t open the camera: %1$s</string>
     <plurals name="items_found">
@@ -51,7 +58,7 @@
     <string name="custom">Custom</string>
     <string name="custom_tip">Custom tip percentage</string>
     <string name="review_assign">Optional item assignments</string>
-    <string name="calculate_everyone">Calculate everyone’s share</string>
+    <string name="calculate_everyone">Continue / calculate everyone’s share</string>
     <string name="shared_equally">Shared equally</string>
     <string name="person_label">Person %1$c</string>
     <string name="people_range">Enter 1–12 people</string>
