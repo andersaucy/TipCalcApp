@@ -1,15 +1,15 @@
 package com.tiptip.andersaucy.tipcalculator;
 
 import android.content.Intent;
-import android.graphics.Color;
 import android.os.Bundle;
-import android.support.v7.app.AppCompatActivity;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
 
 import java.math.BigDecimal;
 import java.text.NumberFormat;
@@ -27,21 +27,17 @@ public class MainActivity extends AppCompatActivity {
         tipSelect.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(RadioGroup group, int checkedId) {
-                switch (checkedId){
-                    case R.id.fifteen:
-                        values[0] = new BigDecimal("15");
-                        break;
-                    case R.id.eighteen:
-                        values[0] = new BigDecimal("18");
-                        break;
-                    case R.id.twenty:
-                        values[0] = new BigDecimal("20");
-                        break;
+                if (checkedId == R.id.fifteen) {
+                    values[0] = new BigDecimal("15");
+                } else if (checkedId == R.id.eighteen) {
+                    values[0] = new BigDecimal("18");
+                } else if (checkedId == R.id.twenty) {
+                    values[0] = new BigDecimal("20");
                 }
             }
         });
 
-        Button calcBtn = (Button) findViewById(R.id.calulate_button);
+        Button calcBtn = (Button) findViewById(R.id.calculate_button);
         final TextView instruction = (TextView) findViewById(R.id.instruction);
         final Button next = (Button) findViewById(R.id.secondActivityBtn);
 
@@ -53,9 +49,9 @@ public class MainActivity extends AppCompatActivity {
                 EditText taxText = (EditText) findViewById(R.id.tax);
                 TextView resultText = (TextView) findViewById(R.id.resultTextView);
 
-                final String peopleString = peopleText.getText().toString();
-                final String subtotalString = subtotalText.getText().toString();
-                final String taxString = taxText.getText().toString();
+                final String peopleString = peopleText.getText().toString().trim();
+                final String subtotalString = subtotalText.getText().toString().trim();
+                final String taxString = taxText.getText().toString().trim();
 
                 if (peopleString.isEmpty() || subtotalString.isEmpty() || taxString.isEmpty()){
                     resultText.setText("");
@@ -71,7 +67,6 @@ public class MainActivity extends AppCompatActivity {
                         BigDecimal tax = new BigDecimal(taxString);
                         values[1] = BillCalculator.sharedChargePerPerson(
                                 subtotal, tax, values[0], people);
-                        resultText.setTextColor(Color.rgb(72, 133, 42));
                         resultText.setText(currencyFormat.format(values[1]));
                         instruction.setVisibility(View.VISIBLE);
                         next.setVisibility(View.VISIBLE);

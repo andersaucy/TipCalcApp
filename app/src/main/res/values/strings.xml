@@ -14,4 +14,16 @@
     <string name="indiv_subtotal">Individual items:</string>
     <string name="plus">CALCULATE</string>
     <string name="negative_amount">Amounts cannot be negative</string>
+    <string name="money_mark">$</string>
+    <string name="split_the_check">Split the check</string>
+    <string name="main_subtitle">Fair math for good meals with friends.</string>
+    <string name="choose_tip">Choose a tip</string>
+    <string name="currency_prefix">$</string>
+    <string name="your_share">Your share</string>
+    <string name="items_subtitle">Enter what one diner ordered. We’ll add their shared tax and tip.</string>
+    <string name="item_one">Item 1</string>
+    <string name="item_two">Item 2</string>
+    <string name="item_three">Item 3</string>
+    <string name="item_four">Item 4</string>
+    <string name="you_owe">YOU OWE</string>
 </resources>

@@ -1,11 +1,20 @@
 <resources>
-
-    <!-- Base application theme. -->
-    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
-        <!-- Customize your theme here. -->
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">@color/colorAccent</item>
+    <style name="AppTheme" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/money_green</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/money_mint</item>
+        <item name="colorOnPrimaryContainer">@color/money_ink</item>
+        <item name="colorSecondary">@color/money_gold</item>
+        <item name="android:colorAccent">@color/money_gold</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">@color/money_green_dark</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">@color/money_canvas</item>
     </style>
 
+    <style name="MoneyCard" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">24dp</item>
+        <item name="cardElevation">3dp</item>
+    </style>
 </resources>

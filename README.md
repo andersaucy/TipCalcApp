@@ -32,7 +32,8 @@ custom tip percentages, discounts, service charges, or assigning shared dishes.
 
 ## Project status
 
-This is an early Android learning project built with Java, Android Support
-Library 28, and Gradle 4.6. A future modernization could migrate the app to
-AndroidX, a current Android Gradle Plugin, Material components, and a dynamic
-list of diners/items.
+Version 2 modernizes the original Android learning project with AndroidX,
+Material 3 components, a DayNight money-inspired theme, Java 17, Gradle 9.4.1,
+and Android Gradle Plugin 9.2. It targets Android API 36 while supporting
+devices back to Android 6.0 (API 23). A future improvement could replace the
+four item fields with a dynamic list and support proportional tax allocation.
