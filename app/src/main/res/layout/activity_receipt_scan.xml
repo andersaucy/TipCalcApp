@@ -11,21 +11,33 @@
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_marginTop="6dp" android:text="@string/scan_subtitle"
             android:textColor="?android:attr/textColorSecondary" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="18dp" android:baselineAligned="false" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/pickReceipt" android:layout_width="0dp"
+                android:layout_height="56dp" android:layout_weight="1"
+                android:text="@string/upload_receipt" app:cornerRadius="18dp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/takeReceiptPhoto" style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp" android:layout_height="56dp"
+                android:layout_marginStart="10dp" android:layout_weight="1"
+                android:text="@string/take_photo" app:cornerRadius="18dp" />
+        </LinearLayout>
+        <ImageView android:id="@+id/receiptPreview" android:layout_width="match_parent"
+            android:layout_height="260dp" android:layout_marginTop="14dp"
+            android:adjustViewBounds="true" android:contentDescription="@string/receipt_preview"
+            android:scaleType="centerInside" android:visibility="gone" />
+        <TextView android:id="@+id/scanStatus" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="10dp"
+            android:text="@string/scan_hint" />
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="18dp" android:hint="@string/people_prompt">
+            android:layout_marginTop="16dp" android:hint="@string/people_after_scan">
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/receiptPeople" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:inputType="number" />
         </com.google.android.material.textfield.TextInputLayout>
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/pickReceipt" android:layout_width="match_parent"
-            android:layout_height="56dp" android:layout_marginTop="12dp"
-            android:text="@string/choose_receipt" app:cornerRadius="18dp" />
-        <TextView android:id="@+id/scanStatus" android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:layout_marginTop="10dp"
-            android:text="@string/scan_hint" />
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="16dp" android:baselineAligned="false" android:orientation="horizontal">
             <com.google.android.material.textfield.TextInputLayout

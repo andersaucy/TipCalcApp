@@ -30,9 +30,16 @@
     <string name="scan_split">Scan &amp; split</string>
     <string name="scan_subtitle">Choose a receipt photo, review every OCR result, then assign each item.</string>
     <string name="choose_receipt">Choose receipt photo</string>
-    <string name="scan_hint">Enter the party size before choosing a photo.</string>
+    <string name="upload_receipt">Upload photo</string>
+    <string name="take_photo">Take photo</string>
+    <string name="receipt_preview">Preview of the selected receipt</string>
+    <string name="scan_hint">Upload or photograph a receipt. Extracted values will appear below.</string>
+    <string name="people_after_scan">Number of people (after scanning)</string>
     <string name="reading_receipt">Reading receipt on this device…</string>
+    <string name="preparing_ocr">Preparing OCR for first use…</string>
     <string name="scan_failed">Couldn’t read that image. Try a sharper, straighter photo.</string>
+    <string name="scan_failed_detail">OCR failed: %1$s. Try another photo or edit the fields manually.</string>
+    <string name="camera_failed">Couldn’t open the camera: %1$s</string>
     <plurals name="items_found">
         <item quantity="one">Found %1$d item. Review and assign it below.</item>
         <item quantity="other">Found %1$d items. Review and assign them below.</item>

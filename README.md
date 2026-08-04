@@ -47,6 +47,9 @@ person's proportional tax and selected tip. OCR results are intentionally never
 treated as final because folds, blur, unusual fonts, discounts, and handwritten
 changes can all affect recognition.
 
-The branch uses ML Kit's unbundled Latin text model to minimize APK growth. The
-model is downloaded by Google Play Services on first use; receipt images remain
-on the device and the app requests no broad photo-library permission.
+The branch uses ML Kit's unbundled Latin text model to keep the APK small and
+explicitly asks Google Play Services to prepare the model before processing a
+receipt. The first scan therefore needs a network connection, while subsequent
+OCR runs on-device. Selecting a photo uses the system picker, and taking one
+delegates to the system camera app, so the app requests neither broad
+photo-library access nor direct camera permission.
