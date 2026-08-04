@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="money_green">#63D6A7</color>
-    <color name="money_green_dark">#062B20</color>
-    <color name="money_mint">#174C3B</color>
-    <color name="money_gold">#F2C14E</color>
-    <color name="money_ink">#DDF5E8</color>
-    <color name="money_canvas">#0D1F19</color>
+    <color name="money_green">#8DC5A8</color>
+    <color name="money_green_dark">#12281F</color>
+    <color name="money_mint">#263B31</color>
+    <color name="money_gold">#D8B063</color>
+    <color name="money_ink">#EEE9DC</color>
+    <color name="money_canvas">#171A17</color>
+    <color name="money_paper">#20241F</color>
+    <color name="money_line">#3D433D</color>
+    <color name="money_line_strong">#6B726A</color>
     <color name="white">#FFFFFF</color>
 </resources>

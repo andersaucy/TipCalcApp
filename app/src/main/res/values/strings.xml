@@ -7,6 +7,7 @@
     <string name="eighteen_tip">18% Tip</string>
     <string name="twenty_tip">20% Tip</string>
     <string name="calculate">REVIEW BILL TOTAL</string>
+    <string name="calculate_compact">Review total</string>
     <string name="instruction">Bill total with selected tip</string>
     <string name="next_activity">Enter everyone’s orders →</string>
     <string name="addend">Shared tax + tip:</string>
@@ -17,6 +18,10 @@
     <string name="money_mark">$</string>
     <string name="split_the_check">Split the check</string>
     <string name="main_subtitle">Fair math for good meals with friends.</string>
+    <string name="bill_details">Bill details</string>
+    <string name="people_short">People</string>
+    <string name="scan_short">Scan</string>
+    <string name="split_button">Split →</string>
     <string name="choose_tip">Choose a tip</string>
     <string name="currency_prefix">$</string>
     <string name="your_share">Your share</string>
@@ -27,6 +32,7 @@
     <string name="item_four">Item 4</string>
     <string name="you_owe">YOU OWE</string>
     <string name="proportional_split">Split by what everyone ordered</string>
+    <string name="proportional_split_compact">Split the bill</string>
     <string name="proportional_subtitle">Tax and tip are allocated in proportion to each person’s pre-tax order.</string>
     <string name="bill_summary_values">Subtotal %1$s  •  Tax %2$s  •  Tip %3$s%%</string>
     <string name="enter_person_subtotals">Pre-tax order subtotal for each person</string>
@@ -59,6 +65,10 @@
     <string name="custom_tip">Custom tip percentage</string>
     <string name="review_assign">Optional item assignments</string>
     <string name="calculate_everyone">Continue / calculate everyone’s share</string>
+    <string name="calculate_everyone_compact">Calculate shares</string>
+    <string name="fifteen_short">15%</string>
+    <string name="eighteen_short">18%</string>
+    <string name="twenty_short">20%</string>
     <string name="shared_equally">Shared equally</string>
     <string name="person_label">Person %1$c</string>
     <string name="people_range">Enter 1–12 people</string>

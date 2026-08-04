@@ -21,6 +21,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
 
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.textfield.TextInputLayout;
 import com.google.mlkit.vision.common.InputImage;
 import com.google.mlkit.vision.text.TextRecognition;
 import com.google.mlkit.vision.text.TextRecognizer;
@@ -41,6 +42,7 @@ public class ReceiptScanActivity extends AppCompatActivity {
     private EditText subtotalInput;
     private EditText taxInput;
     private EditText customTipInput;
+    private TextInputLayout customTipContainer;
     private TextView status;
     private ImageView receiptPreview;
     private Uri cameraUri;
@@ -62,6 +64,7 @@ public class ReceiptScanActivity extends AppCompatActivity {
         subtotalInput = findViewById(R.id.receiptSubtotal);
         taxInput = findViewById(R.id.receiptTax);
         customTipInput = findViewById(R.id.customTip);
+        customTipContainer = findViewById(R.id.customTipContainer);
         itemsContainer = findViewById(R.id.extractedItems);
         status = findViewById(R.id.scanStatus);
         receiptPreview = findViewById(R.id.receiptPreview);
@@ -76,7 +79,7 @@ public class ReceiptScanActivity extends AppCompatActivity {
             if (id == R.id.tip15) tipPercent = new BigDecimal("15");
             else if (id == R.id.tip18) tipPercent = new BigDecimal("18");
             else if (id == R.id.tip20) tipPercent = new BigDecimal("20");
-            customTipInput.setVisibility(id == R.id.tipCustom ? View.VISIBLE : View.GONE);
+            customTipContainer.setVisibility(id == R.id.tipCustom ? View.VISIBLE : View.GONE);
         });
         findViewById(R.id.calculateShares).setOnClickListener(v -> calculateShares());
     }
@@ -186,7 +189,7 @@ public class ReceiptScanActivity extends AppCompatActivity {
         int people = readPeople();
         if (people < 1) return;
         try {
-            if (customTipInput.getVisibility() == View.VISIBLE)
+            if (customTipContainer.getVisibility() == View.VISIBLE)
                 tipPercent = parseMoney(customTipInput, false);
             BigDecimal subtotal = parseMoney(subtotalInput, false);
             BigDecimal tax = parseMoney(taxInput, true);

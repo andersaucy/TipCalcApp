@@ -45,19 +45,26 @@ public class SecondActivity extends AppCompatActivity {
     }
 
     private void addPersonInput(LinearLayout container, int index) {
+        float density = getResources().getDisplayMetrics().density;
         TextInputLayout wrapper = new TextInputLayout(this, null,
                 com.google.android.material.R.attr.textInputOutlinedStyle);
         wrapper.setHint(getString(R.string.person_order_subtotal, (char) ('A' + index)));
         wrapper.setPrefixText(getString(R.string.currency_prefix));
+        wrapper.setBoxCornerRadii(8 * density, 8 * density, 8 * density, 8 * density);
+        wrapper.setBoxStrokeColor(getColor(R.color.money_line_strong));
         if (index > 0) {
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            params.topMargin = (int) (10 * getResources().getDisplayMetrics().density);
+            params.topMargin = (int) (6 * density);
             wrapper.setLayoutParams(params);
         }
         TextInputEditText input = new TextInputEditText(wrapper.getContext());
         input.setInputType(android.text.InputType.TYPE_CLASS_NUMBER
                 | android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        input.setMinHeight((int) (48 * density));
+        input.setTextSize(14);
+        input.setPadding(input.getPaddingLeft(), (int) (8 * density),
+                input.getPaddingRight(), (int) (8 * density));
         wrapper.addView(input, new TextInputLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         personInputs.add(input);

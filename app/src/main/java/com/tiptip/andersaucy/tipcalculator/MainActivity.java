@@ -46,6 +46,7 @@ public class MainActivity extends AppCompatActivity {
         Button calcBtn = (Button) findViewById(R.id.calculate_button);
         final TextView instruction = (TextView) findViewById(R.id.instruction);
         final Button next = (Button) findViewById(R.id.secondActivityBtn);
+        final View resultCard = findViewById(R.id.resultCard);
 
         calcBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -63,6 +64,7 @@ public class MainActivity extends AppCompatActivity {
                     resultText.setText("");
                     instruction.setVisibility(View.INVISIBLE);
                     next.setVisibility(View.GONE);
+                    resultCard.setVisibility(View.GONE);
                     Toast.makeText(getApplicationContext(), getResources().getString(R.string.no_input),
                             Toast.LENGTH_LONG).show();
                 }
@@ -79,10 +81,12 @@ public class MainActivity extends AppCompatActivity {
                                 BillCalculator.billTotal(subtotal, tax, values[0])));
                         instruction.setVisibility(View.VISIBLE);
                         next.setVisibility(View.VISIBLE);
+                        resultCard.setVisibility(View.VISIBLE);
                     } catch (IllegalArgumentException exception) {
                         resultText.setText("");
                         instruction.setVisibility(View.INVISIBLE);
                         next.setVisibility(View.GONE);
+                        resultCard.setVisibility(View.GONE);
                         Toast.makeText(getApplicationContext(), exception.getMessage(),
                                 Toast.LENGTH_LONG).show();
                     }
