@@ -26,4 +26,27 @@
     <string name="item_three">Item 3</string>
     <string name="item_four">Item 4</string>
     <string name="you_owe">YOU OWE</string>
+    <string name="scan_receipt">Scan and split a receipt</string>
+    <string name="scan_split">Scan &amp; split</string>
+    <string name="scan_subtitle">Choose a receipt photo, review every OCR result, then assign each item.</string>
+    <string name="choose_receipt">Choose receipt photo</string>
+    <string name="scan_hint">Enter the party size before choosing a photo.</string>
+    <string name="reading_receipt">Reading receipt on this device…</string>
+    <string name="scan_failed">Couldn’t read that image. Try a sharper, straighter photo.</string>
+    <plurals name="items_found">
+        <item quantity="one">Found %1$d item. Review and assign it below.</item>
+        <item quantity="other">Found %1$d items. Review and assign them below.</item>
+    </plurals>
+    <string name="subtotal_short">Subtotal</string>
+    <string name="tax_short">Tax</string>
+    <string name="custom">Custom</string>
+    <string name="custom_tip">Custom tip percentage</string>
+    <string name="review_assign">Review &amp; assign items</string>
+    <string name="calculate_everyone">Calculate everyone’s share</string>
+    <string name="shared_equally">Shared equally</string>
+    <string name="person_label">Person %1$c</string>
+    <string name="people_range">Enter 1–12 people</string>
+    <string name="review_values">Review the extracted prices, tax, and tip.</string>
+    <string name="item_name">Item</string>
+    <string name="price">Price</string>
 </resources>

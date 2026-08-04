@@ -37,3 +37,16 @@ Material 3 components, a DayNight money-inspired theme, Java 17, Gradle 9.4.1,
 and Android Gradle Plugin 9.2. It targets Android API 36 while supporting
 devices back to Android 6.0 (API 23). A future improvement could replace the
 four item fields with a dynamic list and support proportional tax allocation.
+
+## Experimental receipt OCR
+
+The `agent/receipt-ocr-splitting` branch adds an on-device receipt workflow.
+Choose a photo through Android's system picker, review and edit the extracted
+items, assign each unit to a diner or share it equally, and calculate each
+person's proportional tax and selected tip. OCR results are intentionally never
+treated as final because folds, blur, unusual fonts, discounts, and handwritten
+changes can all affect recognition.
+
+The branch uses ML Kit's unbundled Latin text model to minimize APK growth. The
+model is downloaded by Google Play Services on first use; receipt images remain
+on the device and the app requests no broad photo-library permission.

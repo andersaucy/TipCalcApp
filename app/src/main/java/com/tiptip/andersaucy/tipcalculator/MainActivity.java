@@ -23,6 +23,8 @@ public class MainActivity extends AppCompatActivity {
 
         final BigDecimal[] values = {new BigDecimal("18"), BigDecimal.ZERO};
         final NumberFormat currencyFormat = NumberFormat.getCurrencyInstance();
+        findViewById(R.id.scanReceiptButton).setOnClickListener(v ->
+                startActivity(new Intent(this, ReceiptScanActivity.class)));
         RadioGroup tipSelect = (RadioGroup) findViewById(R.id.tipSelect);
         tipSelect.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
             @Override
