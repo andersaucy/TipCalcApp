@@ -5,11 +5,13 @@
     <string name="tax_prompt">Enter tax</string>
     <string name="fifteen_tip">15% Tip</string>
     <string name="eighteen_tip">18% Tip</string>
+    <string name="twenty_tip">20% Tip</string>
     <string name="calculate">CALCULATE!</string>
-    <string name="instruction">Add this amount to respective subtotals</string>
-    <string name="next_activity">Add to subtotals --></string>
-    <string name="addend">Amount to add: </string>
+    <string name="instruction">Shared tax and tip per person</string>
+    <string name="next_activity">Calculate individual total →</string>
+    <string name="addend">Shared tax + tip:</string>
     <string name="no_input">Missing input values</string>
-    <string name="indiv_subtotal">"Individual Subtotal: "</string>
-    <string name="plus">ADD!</string>
+    <string name="indiv_subtotal">Individual items:</string>
+    <string name="plus">CALCULATE</string>
+    <string name="negative_amount">Amounts cannot be negative</string>
 </resources>

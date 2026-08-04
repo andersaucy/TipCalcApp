@@ -110,7 +110,7 @@
     <RadioGroup
         android:id="@+id/tipSelect"
         android:layout_width="115dp"
-        android:layout_height="94dp"
+        android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginLeft="16dp"
         android:layout_marginTop="16dp"
@@ -137,9 +137,17 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:checked="false"
+            android:checked="true"
             android:clickable="true"
             android:text="@string/eighteen_tip"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/twenty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:text="@string/twenty_tip"
             android:textSize="14sp" />
     </RadioGroup>
 

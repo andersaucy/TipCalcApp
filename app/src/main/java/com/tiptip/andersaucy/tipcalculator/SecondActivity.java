@@ -8,8 +8,8 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 
+import java.math.BigDecimal;
 import java.text.NumberFormat;
-import java.util.Locale;
 
 public class SecondActivity extends AppCompatActivity {
 
@@ -18,7 +18,7 @@ public class SecondActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_second);
 
-        final NumberFormat dollarFormat = NumberFormat.getCurrencyInstance(Locale.US);
+        final NumberFormat currencyFormat = NumberFormat.getCurrencyInstance();
 
         if (getIntent().hasExtra("com.tiptip.andersaucy.tipcalculator.ADD")){
 
@@ -27,8 +27,8 @@ public class SecondActivity extends AppCompatActivity {
             addText.setTextColor(Color.rgb(133, 187, 101));
 
             String text = getIntent().getExtras().getString("com.tiptip.andersaucy.tipcalculator.ADD");
-            final double addend = Double.parseDouble(text);
-            addText.setText(dollarFormat.format(addend));
+            final BigDecimal sharedCharge = new BigDecimal(text);
+            addText.setText(currencyFormat.format(sharedCharge));
 
             Button addBtn = (Button) findViewById(R.id.addBtn);
             addBtn.setOnClickListener(new View.OnClickListener() {
@@ -44,15 +44,24 @@ public class SecondActivity extends AppCompatActivity {
                                                 a2Text.getText().toString(),
                                                 a3Text.getText().toString(),
                                                 a4Text.getText().toString()};
-                    double sum = 0.00;
-                    for (int i = 0; i < inputVal.length; i++){
-                        if (!inputVal[i].isEmpty()){
-                            sum += Double.parseDouble(inputVal[i]);
+                    BigDecimal itemTotal = BigDecimal.ZERO;
+                    try {
+                        for (String input : inputVal) {
+                            if (!input.isEmpty()) {
+                                BigDecimal item = new BigDecimal(input);
+                                if (item.signum() < 0) {
+                                    throw new IllegalArgumentException(getString(R.string.negative_amount));
+                                }
+                                itemTotal = itemTotal.add(item);
+                            }
                         }
+                        BigDecimal payment = BillCalculator.dinerTotal(itemTotal, sharedCharge);
+                        paymentText.setTextColor(Color.rgb(72, 133, 42));
+                        paymentText.setText(currencyFormat.format(payment));
+                    } catch (IllegalArgumentException exception) {
+                        paymentText.setText("");
+                        paymentText.setError(exception.getMessage());
                     }
-                    double payment = sum + addend;
-                    paymentText.setTextColor(Color.rgb(133, 187, 101));
-                    paymentText.setText(dollarFormat.format(payment));
                 }
             });
         }
