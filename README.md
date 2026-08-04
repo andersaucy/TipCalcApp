@@ -41,15 +41,17 @@ four item fields with a dynamic list and support proportional tax allocation.
 ## Experimental receipt OCR
 
 The `agent/receipt-ocr-splitting` branch adds an on-device receipt workflow.
-Choose a photo through Android's system picker, review and edit the extracted
-items, assign each unit to a diner or share it equally, and calculate each
-person's proportional tax and selected tip. OCR results are intentionally never
-treated as final because folds, blur, unusual fonts, discounts, and handwritten
-changes can all affect recognition.
+Photos are optional: subtotal, tax, number of people, and tip can always be
+entered manually for an equal split. When OCR finds items, review and edit them,
+then assign each unit to a diner or share it equally. Item assignments determine
+each diner's proportion while the reviewed subtotal and tax fields remain
+authoritative. OCR results are intentionally never treated as final because
+folds, blur, unusual fonts, discounts, and handwritten changes can all affect
+recognition.
 
-The branch uses ML Kit's unbundled Latin text model to keep the APK small and
-explicitly asks Google Play Services to prepare the model before processing a
-receipt. The first scan therefore needs a network connection, while subsequent
+The branch uses ML Kit's unbundled Latin text model to keep the APK small. Google
+Play Services prepares the model and the app automatically retries while that
+happens. The first scan therefore needs a network connection, while subsequent
 OCR runs on-device. Selecting a photo uses the system picker, and taking one
 delegates to the system camera app, so the app requests neither broad
 photo-library access nor direct camera permission.

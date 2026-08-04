@@ -20,12 +20,11 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
 
 import com.google.android.material.button.MaterialButton;
-import com.google.android.gms.common.moduleinstall.ModuleInstall;
-import com.google.android.gms.common.moduleinstall.ModuleInstallRequest;
 import com.google.mlkit.vision.common.InputImage;
 import com.google.mlkit.vision.text.TextRecognition;
 import com.google.mlkit.vision.text.TextRecognizer;
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions;
+import com.google.mlkit.common.MlKitException;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -82,43 +81,56 @@ public class ReceiptScanActivity extends AppCompatActivity {
     }
 
     private void recognize(Uri uri) {
-        status.setText(R.string.preparing_ocr);
+        status.setText(R.string.reading_receipt);
         try {
             InputImage image = InputImage.fromFilePath(this, uri);
             TextRecognizer recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
-            ModuleInstallRequest request = ModuleInstallRequest.newBuilder().addApi(recognizer).build();
-            ModuleInstall.getClient(this).installModules(request)
-                    .addOnSuccessListener(response -> processImage(recognizer, image))
-                    .addOnFailureListener(error -> showOcrError(recognizer, error));
+            processImage(recognizer, image, 0);
         } catch (Exception error) {
-            status.setText(getString(R.string.scan_failed_detail, error.getMessage()));
+            String detail = error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage();
+            status.setText(getString(R.string.scan_failed_detail, detail));
         }
     }
 
-    private void processImage(TextRecognizer recognizer, InputImage image) {
+    private void processImage(TextRecognizer recognizer, InputImage image, int attempt) {
         status.setText(R.string.reading_receipt);
         recognizer.process(image)
                     .addOnSuccessListener(text -> {
                         showResult(ReceiptParser.parse(text.getText()));
                         recognizer.close();
                     })
-                    .addOnFailureListener(error -> showOcrError(recognizer, error));
+                    .addOnFailureListener(error -> {
+                        recognizer.close();
+                        if (error instanceof MlKitException
+                                && ((MlKitException) error).getErrorCode() == MlKitException.UNAVAILABLE
+                                && attempt < 3) {
+                            status.setText(R.string.preparing_ocr_retry);
+                            status.postDelayed(() -> processImage(
+                                    TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS),
+                                    image, attempt + 1), 2500L);
+                        } else {
+                            showOcrError(null, error);
+                        }
+                    });
     }
 
     private void showOcrError(TextRecognizer recognizer, Exception error) {
         String detail = error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage();
         status.setText(getString(R.string.scan_failed_detail, detail));
-        recognizer.close();
+        if (recognizer != null) recognizer.close();
     }
 
     private void showResult(ReceiptParser.Result result) {
-        subtotalInput.setText(result.subtotal.toPlainString());
-        taxInput.setText(result.tax.toPlainString());
+        boolean foundTotals = result.subtotal.signum() > 0 || result.tax.signum() > 0;
+        if (result.subtotal.signum() > 0) subtotalInput.setText(result.subtotal.toPlainString());
+        if (result.tax.signum() > 0) taxInput.setText(result.tax.toPlainString());
         itemsContainer.removeAllViews();
         rows.clear();
         List<String> assignees = buildAssignees(readPeopleQuietly());
         for (ReceiptParser.Item item : result.items) addItemRow(item, assignees);
-        status.setText(getResources().getQuantityString(R.plurals.items_found, rows.size(), rows.size()));
+        if (rows.isEmpty()) status.setText(foundTotals
+                ? R.string.values_found_no_items : R.string.no_values_found);
+        else status.setText(getResources().getQuantityString(R.plurals.items_found, rows.size(), rows.size()));
     }
 
     private void takePhoto() {
@@ -171,38 +183,43 @@ public class ReceiptScanActivity extends AppCompatActivity {
 
     private void calculateShares() {
         int people = readPeople();
-        if (people < 1 || rows.isEmpty()) return;
+        if (people < 1) return;
         try {
             if (customTipInput.getVisibility() == View.VISIBLE)
-                tipPercent = new BigDecimal(customTipInput.getText().toString().trim());
-            BigDecimal tax = new BigDecimal(taxInput.getText().toString().trim());
-            BigDecimal[] shares = new BigDecimal[people];
-            for (int i = 0; i < people; i++) shares[i] = BigDecimal.ZERO;
+                tipPercent = parseMoney(customTipInput, false);
+            BigDecimal subtotal = parseMoney(subtotalInput, false);
+            BigDecimal tax = parseMoney(taxInput, true);
+            BigDecimal[] weights = new BigDecimal[people];
+            for (int i = 0; i < people; i++) weights[i] = BigDecimal.ZERO;
             for (ItemRow row : rows) {
-                BigDecimal price = new BigDecimal(row.price.getText().toString().trim());
+                BigDecimal price = parseMoney(row.price, false);
                 int owner = row.owner.getSelectedItemPosition() - 1;
-                if (owner >= 0) shares[owner] = shares[owner].add(price);
+                if (owner >= 0) weights[owner] = weights[owner].add(price);
                 else {
                     BigDecimal part = price.divide(BigDecimal.valueOf(people), 6, RoundingMode.HALF_UP);
-                    for (int i = 0; i < people; i++) shares[i] = shares[i].add(part);
+                    for (int i = 0; i < people; i++) weights[i] = weights[i].add(part);
                 }
             }
-            BigDecimal allocatedSubtotal = BigDecimal.ZERO;
-            for (BigDecimal share : shares) allocatedSubtotal = allocatedSubtotal.add(share);
+            BigDecimal[] totals = ReceiptSplitCalculator.totals(subtotal, tax, tipPercent, weights);
             NumberFormat money = NumberFormat.getCurrencyInstance();
             StringBuilder summary = new StringBuilder();
             for (int i = 0; i < people; i++) {
-                BigDecimal taxShare = allocatedSubtotal.signum() == 0 ? BigDecimal.ZERO :
-                        tax.multiply(shares[i]).divide(allocatedSubtotal, 6, RoundingMode.HALF_UP);
-                BigDecimal tip = shares[i].multiply(tipPercent).divide(new BigDecimal("100"));
-                BigDecimal total = shares[i].add(taxShare).add(tip).setScale(2, RoundingMode.HALF_UP);
                 if (i > 0) summary.append('\n');
-                summary.append(getString(R.string.person_label, (char) ('A' + i))).append(": ").append(money.format(total));
+                summary.append(getString(R.string.person_label, (char) ('A' + i)))
+                        .append(": ").append(money.format(totals[i]));
             }
             ((TextView) findViewById(R.id.shareResults)).setText(summary.toString());
         } catch (Exception error) {
             Toast.makeText(this, R.string.review_values, Toast.LENGTH_LONG).show();
         }
+    }
+
+    private BigDecimal parseMoney(EditText input, boolean blankIsZero) {
+        String value = input.getText().toString().trim().replace("$", "").replace(",", "");
+        if (blankIsZero && value.isEmpty()) return BigDecimal.ZERO;
+        BigDecimal amount = new BigDecimal(value);
+        if (amount.signum() < 0) throw new NumberFormatException();
+        return amount;
     }
 
     private int readPeople() {
