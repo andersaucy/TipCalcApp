@@ -85,3 +85,16 @@ shared-item selection across multiple diners, and broader device testing.
 Selecting a photo uses the system picker, and taking one delegates to the system
 camera app, so the experiment requests neither broad photo-library access nor
 direct camera permission.
+
+## App updates
+
+The compact update control checks this repository's latest stable GitHub
+Release. When a release tag contains a higher Android version code, the app can
+download its APK into app-private storage, verify GitHub's SHA-256 asset digest,
+and open Android's standard update confirmation. It does not request general
+file access and cannot install silently.
+
+Release APKs must always use the same private signing key. The tag-driven GitHub
+Actions workflow builds and publishes signed releases after the repository's
+signing secrets are configured. See [docs/RELEASING.md](docs/RELEASING.md) for
+the one-time signing setup and release steps.

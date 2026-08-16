@@ -19,6 +19,8 @@ public class MainActivity extends AppCompatActivity {
     public static final String EXTRA_TAX = "com.tiptip.andersaucy.tipcalculator.TAX";
     public static final String EXTRA_TIP_PERCENT = "com.tiptip.andersaucy.tipcalculator.TIP_PERCENT";
     public static final String EXTRA_PEOPLE = "com.tiptip.andersaucy.tipcalculator.PEOPLE";
+    private AppUpdateManager appUpdateManager;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -29,6 +31,9 @@ public class MainActivity extends AppCompatActivity {
         final NumberFormat currencyFormat = NumberFormat.getCurrencyInstance();
         findViewById(R.id.scanReceiptButton).setOnClickListener(v ->
                 startActivity(new Intent(this, ReceiptScanActivity.class)));
+        appUpdateManager = new AppUpdateManager(this,
+                findViewById(R.id.updateButton), findViewById(R.id.updateStatus));
+        appUpdateManager.start();
         RadioGroup tipSelect = (RadioGroup) findViewById(R.id.tipSelect);
         tipSelect.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
             @Override
@@ -117,6 +122,18 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (appUpdateManager != null) appUpdateManager.onResume();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (appUpdateManager != null) appUpdateManager.destroy();
+        super.onDestroy();
     }
 
 }

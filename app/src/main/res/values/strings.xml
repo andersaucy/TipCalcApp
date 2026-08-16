@@ -83,4 +83,22 @@
     <string name="review_values">Enter a subtotal, 1–12 people, and a valid tip. Tax may be left blank.</string>
     <string name="item_name">Item</string>
     <string name="price">Price</string>
+    <string name="installed_version_placeholder">Checking installed version…</string>
+    <string name="installed_version">Version %1$s installed</string>
+    <string name="check_updates">Check for updates</string>
+    <string name="checking_for_updates">Checking GitHub Releases…</string>
+    <string name="already_up_to_date">You already have the latest release.</string>
+    <string name="update_available">Version %1$s installed · %2$s available</string>
+    <string name="install_update">Update to %1$s</string>
+    <string name="update_dialog_title">Install TipCalcApp %1$s?</string>
+    <string name="update_no_notes">This release contains app improvements and fixes.</string>
+    <string name="download_update">Download update</string>
+    <string name="downloading_update">Downloading TipCalcApp %1$s…</string>
+    <string name="allow_updates_from_app">Enable “Allow from this source,” then return to TipCalcApp.</string>
+    <string name="update_check_failed">Couldn’t check for updates: %1$s</string>
+    <string name="network_error">network unavailable</string>
+    <string name="update_missing_digest">This release is missing its GitHub security digest.</string>
+    <string name="update_storage_unavailable">Update storage is unavailable on this device.</string>
+    <string name="update_download_failed">The update download failed. Check your connection and try again.</string>
+    <string name="update_verification_failed">The downloaded update failed its SHA-256 security check and was removed.</string>
 </resources>
