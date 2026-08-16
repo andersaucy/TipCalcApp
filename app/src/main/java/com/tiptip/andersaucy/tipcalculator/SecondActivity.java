@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -37,14 +38,17 @@ public class SecondActivity extends AppCompatActivity {
                     R.string.bill_summary_values, money.format(subtotal), money.format(tax),
                     tipPercent.stripTrailingZeros().toPlainString()));
             LinearLayout container = findViewById(R.id.personSubtotalInputs);
-            for (int i = 0; i < people; i++) addPersonInput(container, i);
+            BigDecimal[] equalOrders = ReceiptSplitCalculator.equalOrders(subtotal, people);
+            for (int i = 0; i < people; i++) addPersonInput(container, i, equalOrders[i]);
             findViewById(R.id.addBtn).setOnClickListener(v -> calculate());
+            findViewById(R.id.equalSplitBtn).setOnClickListener(v -> useEqualSplit());
+            calculate();
         } catch (Exception error) {
             finish();
         }
     }
 
-    private void addPersonInput(LinearLayout container, int index) {
+    private void addPersonInput(LinearLayout container, int index, BigDecimal initialValue) {
         float density = getResources().getDisplayMetrics().density;
         TextInputLayout wrapper = new TextInputLayout(this, null,
                 com.google.android.material.R.attr.textInputOutlinedStyle);
@@ -65,6 +69,7 @@ public class SecondActivity extends AppCompatActivity {
         input.setTextSize(14);
         input.setPadding(input.getPaddingLeft(), (int) (8 * density),
                 input.getPaddingRight(), (int) (8 * density));
+        input.setText(initialValue.toPlainString());
         wrapper.addView(input, new TextInputLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         personInputs.add(input);
@@ -72,6 +77,8 @@ public class SecondActivity extends AppCompatActivity {
     }
 
     private void calculate() {
+        TextView output = findViewById(R.id.payAmount);
+        TextView errorText = findViewById(R.id.splitError);
         try {
             BigDecimal[] orders = new BigDecimal[personInputs.size()];
             BigDecimal enteredTotal = BigDecimal.ZERO;
@@ -86,20 +93,35 @@ public class SecondActivity extends AppCompatActivity {
                         money.format(enteredTotal), money.format(subtotal)));
             }
 
-            BigDecimal[] totals = ReceiptSplitCalculator.totals(subtotal, tax, tipPercent, orders);
+            ReceiptSplitCalculator.Split split = ReceiptSplitCalculator.split(
+                    subtotal, tax, tipPercent, orders);
             StringBuilder result = new StringBuilder();
-            for (int i = 0; i < totals.length; i++) {
-                if (i > 0) result.append('\n');
-                result.append(getString(R.string.person_label, (char) ('A' + i)))
-                        .append(": ").append(money.format(totals[i]));
+            for (int i = 0; i < split.totals.length; i++) {
+                if (i > 0) result.append("\n\n");
+                result.append(getString(R.string.person_total_line, (char) ('A' + i),
+                                money.format(split.totals[i])))
+                        .append('\n')
+                        .append(getString(R.string.person_breakdown_line,
+                                money.format(split.orders[i]), money.format(split.tax[i]),
+                                money.format(split.tip[i])));
             }
-            TextView output = findViewById(R.id.payAmount);
             output.setError(null);
             output.setText(result.toString());
+            errorText.setText("");
+            errorText.setVisibility(View.GONE);
         } catch (Exception error) {
-            TextView output = findViewById(R.id.payAmount);
             output.setText("");
-            output.setError(error.getMessage());
+            String message = error.getMessage();
+            errorText.setText(message == null ? getString(R.string.review_person_orders) : message);
+            errorText.setVisibility(View.VISIBLE);
         }
+    }
+
+    private void useEqualSplit() {
+        BigDecimal[] equalOrders = ReceiptSplitCalculator.equalOrders(subtotal, personInputs.size());
+        for (int i = 0; i < personInputs.size(); i++) {
+            personInputs.get(i).setText(equalOrders[i].toPlainString());
+        }
+        calculate();
     }
 }

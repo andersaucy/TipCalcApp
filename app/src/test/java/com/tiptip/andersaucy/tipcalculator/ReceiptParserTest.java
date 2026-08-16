@@ -26,4 +26,15 @@ public class ReceiptParserTest {
         assertEquals(new BigDecimal("121.00"), result.subtotal);
         assertEquals(new BigDecimal("10.74"), result.tax);
     }
+
+    @Test public void parsesTotalsWhenOcrPlacesAmountsOnTheNextLine() {
+        ReceiptParser.Result result = ReceiptParser.parse(
+                "Krush\n2 W 32nd St STE 402\nNew York, NY 10001\n" +
+                "Server: Katie I\nOrdered: 7/31/26 9:29 PM\n" +
+                "2 Bud Light Pint\n$18.00\nSUB TOTAL\n$18.00\nSales Tax\n$1.60");
+
+        assertEquals(2, result.items.size());
+        assertEquals(new BigDecimal("18.00"), result.subtotal);
+        assertEquals(new BigDecimal("1.60"), result.tax);
+    }
 }

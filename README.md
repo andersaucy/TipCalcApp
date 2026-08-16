@@ -4,9 +4,27 @@ For when tip is difficult to calculate.
 
 TipCalcApp is a small Android app for splitting a restaurant bill when everyone
 did not order the same amount. Enter the check's pre-tax subtotal, tax, party
-size, and a 15%, 18%, or 20% tip. On the next screen, enter each diner’s pre-tax
-order subtotal. The app allocates tax and tip proportionally and shows what
-everyone owes.
+size, and a 15%, 18%, or 20% tip. The first result is an immediate equal-split
+starting point for Person A, B, C, and so on. Open **Adjust orders** to replace
+those defaults with each diner’s actual pre-tax order subtotal. The app then
+allocates tax and tip proportionally and shows each person's orders, tax, tip,
+and final amount.
+
+This repository began as an Android learning project roughly a decade ago. The
+current portfolio checkpoint preserves that history while demonstrating a
+modern Android build, a compact responsive interface, testable domain logic,
+defensive input handling, and currency-safe allocation.
+
+## Portfolio highlights
+
+- Compact receipt-ledger interface with light and dark money themes.
+- Immediate Person A–L results instead of a single ambiguous bill total.
+- Editable equal-split baseline that becomes proportional when actual orders
+  are entered.
+- Transparent per-person orders, tax, tip, and final-total breakdowns.
+- `BigDecimal` calculations and fair largest-remainder penny allocation.
+- Android API 36 target, API 23 minimum, Java 17, AndroidX, and Material 3.
+- JVM coverage for proportional math, rounding, validation, and receipt parsing.
 
 ## How the split works
 
@@ -24,9 +42,15 @@ Shared dishes should be divided among the diners who ate them before entering
 their order subtotals. The entered person subtotals must reconcile to the receipt
 subtotal so the final shares reconcile to the bill.
 
+The minimum bill details are the pre-tax subtotal, tax, tip percentage, and
+number of diners. A fair itemized split additionally needs each person's pre-tax
+items, including their fraction of shared dishes. Printed tips and final totals
+are not used as inputs because the selected tip is calculated inside the app.
+
 ## Reliability improvements
 
-- Uses decimal arithmetic and rounds currency to cents.
+- Uses decimal arithmetic and largest-remainder allocation so all pennies
+  reconcile without always charging the last diner.
 - Rejects zero diners, negative amounts, and malformed input instead of crashing.
 - Defaults to the common 18% option and includes 15% and 20% choices.
 - Formats money using the device's locale.
@@ -40,7 +64,7 @@ and Android Gradle Plugin 9.2. It targets Android API 36 while supporting
 devices back to Android 6.0 (API 23). The proportional split dynamically creates
 one order-subtotal field for every diner.
 
-## Experimental receipt OCR
+## Experimental receipt OCR and roadmap
 
 The `agent/receipt-ocr-splitting` branch adds an on-device receipt workflow.
 Photos are optional: subtotal, tax, number of people, and tip can always be
@@ -51,9 +75,15 @@ authoritative. OCR results are intentionally never treated as final because
 folds, blur, unusual fonts, discounts, and handwritten changes can all affect
 recognition.
 
-The branch uses ML Kit's unbundled Latin text model to keep the APK small. Google
-Play Services prepares the model and the app automatically retries while that
-happens. The first scan therefore needs a network connection, while subsequent
-OCR runs on-device. Selecting a photo uses the system picker, and taking one
-delegates to the system camera app, so the app requests neither broad
-photo-library access nor direct camera permission.
+OCR is intentionally not presented as production-ready in this checkpoint.
+The branch includes upload/camera experiments, an on-device ML Kit recognizer,
+and parser fixtures, but real receipts still vary too much in folds, lighting,
+fonts, discounts, service charges, and layout. Manual bill details remain the
+reliable primary workflow.
+
+Future work includes image cropping and perspective correction, confidence-aware
+field review, editable item detection, service-charge and discount modeling,
+shared-item selection across multiple diners, and broader device testing.
+Selecting a photo uses the system picker, and taking one delegates to the system
+camera app, so the experiment requests neither broad photo-library access nor
+direct camera permission.

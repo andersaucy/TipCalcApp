@@ -77,8 +77,19 @@ public class MainActivity extends AppCompatActivity {
                         values[1] = subtotal;
                         values[2] = tax;
                         peopleValue[0] = people;
-                        resultText.setText(currencyFormat.format(
-                                BillCalculator.billTotal(subtotal, tax, values[0])));
+                        BigDecimal[] equalWeights = new BigDecimal[people];
+                        for (int i = 0; i < people; i++) equalWeights[i] = BigDecimal.ONE;
+                        ReceiptSplitCalculator.Split equalSplit = ReceiptSplitCalculator.split(
+                                subtotal, tax, values[0], equalWeights);
+                        StringBuilder result = new StringBuilder();
+                        for (int i = 0; i < people; i++) {
+                            if (i > 0) result.append('\n');
+                            result.append(getString(R.string.person_total_line,
+                                    (char) ('A' + i), currencyFormat.format(equalSplit.totals[i])));
+                        }
+                        resultText.setText(result.toString());
+                        instruction.setText(getString(R.string.equal_starting_point,
+                                currencyFormat.format(equalSplit.grandTotal)));
                         instruction.setVisibility(View.VISIBLE);
                         next.setVisibility(View.VISIBLE);
                         resultCard.setVisibility(View.VISIBLE);

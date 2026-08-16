@@ -26,7 +26,6 @@ import com.google.mlkit.vision.common.InputImage;
 import com.google.mlkit.vision.text.TextRecognition;
 import com.google.mlkit.vision.text.TextRecognizer;
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions;
-import com.google.mlkit.common.MlKitException;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -89,32 +88,24 @@ public class ReceiptScanActivity extends AppCompatActivity {
         try {
             InputImage image = InputImage.fromFilePath(this, uri);
             TextRecognizer recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
-            processImage(recognizer, image, 0);
+            processImage(recognizer, image);
         } catch (Exception error) {
             String detail = error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage();
             status.setText(getString(R.string.scan_failed_detail, detail));
         }
     }
 
-    private void processImage(TextRecognizer recognizer, InputImage image, int attempt) {
+    private void processImage(TextRecognizer recognizer, InputImage image) {
         status.setText(R.string.reading_receipt);
         recognizer.process(image)
                     .addOnSuccessListener(text -> {
-                        showResult(ReceiptParser.parse(text.getText()));
+                        if (text.getText().trim().isEmpty()) status.setText(R.string.no_text_found);
+                        else showResult(ReceiptParser.parse(text.getText()));
                         recognizer.close();
                     })
                     .addOnFailureListener(error -> {
                         recognizer.close();
-                        if (error instanceof MlKitException
-                                && ((MlKitException) error).getErrorCode() == MlKitException.UNAVAILABLE
-                                && attempt < 3) {
-                            status.setText(R.string.preparing_ocr_retry);
-                            status.postDelayed(() -> processImage(
-                                    TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS),
-                                    image, attempt + 1), 2500L);
-                        } else {
-                            showOcrError(null, error);
-                        }
+                        showOcrError(null, error);
                     });
     }
 
@@ -213,13 +204,18 @@ public class ReceiptScanActivity extends AppCompatActivity {
                     for (int i = 0; i < people; i++) weights[i] = weights[i].add(part);
                 }
             }
-            BigDecimal[] totals = ReceiptSplitCalculator.totals(subtotal, tax, tipPercent, weights);
+            ReceiptSplitCalculator.Split split = ReceiptSplitCalculator.split(
+                    subtotal, tax, tipPercent, weights);
             NumberFormat money = NumberFormat.getCurrencyInstance();
             StringBuilder summary = new StringBuilder();
             for (int i = 0; i < people; i++) {
-                if (i > 0) summary.append('\n');
-                summary.append(getString(R.string.person_label, (char) ('A' + i)))
-                        .append(": ").append(money.format(totals[i]));
+                if (i > 0) summary.append("\n\n");
+                summary.append(getString(R.string.person_total_line, (char) ('A' + i),
+                                money.format(split.totals[i])))
+                        .append('\n')
+                        .append(getString(R.string.person_breakdown_line,
+                                money.format(split.orders[i]), money.format(split.tax[i]),
+                                money.format(split.tip[i])));
             }
             ((TextView) findViewById(R.id.shareResults)).setText(summary.toString());
         } catch (Exception error) {

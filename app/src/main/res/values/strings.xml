@@ -9,6 +9,7 @@
     <string name="calculate">REVIEW BILL TOTAL</string>
     <string name="calculate_compact">Review total</string>
     <string name="instruction">Bill total with selected tip</string>
+    <string name="equal_starting_point">Equal starting point · total %1$s</string>
     <string name="next_activity">Enter everyone’s orders →</string>
     <string name="addend">Shared tax + tip:</string>
     <string name="no_input">Missing input values</string>
@@ -22,6 +23,7 @@
     <string name="people_short">People</string>
     <string name="scan_short">Scan</string>
     <string name="split_button">Split →</string>
+    <string name="adjust_orders">Adjust what each person ordered →</string>
     <string name="choose_tip">Choose a tip</string>
     <string name="currency_prefix">$</string>
     <string name="your_share">Your share</string>
@@ -36,6 +38,11 @@
     <string name="proportional_subtitle">Tax and tip are allocated in proportion to each person’s pre-tax order.</string>
     <string name="bill_summary_values">Subtotal %1$s  •  Tax %2$s  •  Tip %3$s%%</string>
     <string name="enter_person_subtotals">Pre-tax order subtotal for each person</string>
+    <string name="use_equal_split">Split equally</string>
+    <string name="recalculate">Update amounts</string>
+    <string name="review_person_orders">Check each person’s order amount and try again.</string>
+    <string name="person_total_line">Person %1$c owes %2$s</string>
+    <string name="person_breakdown_line">Orders %1$s  ·  Tax %2$s  ·  Tip %3$s</string>
     <string name="person_order_subtotal">Person %1$c’s orders</string>
     <string name="orders_must_match">Entered orders total %1$s, but the receipt subtotal is %2$s. Include shared items so they match.</string>
     <string name="everyone_owes">EVERYONE OWES</string>
@@ -54,6 +61,7 @@
     <string name="scan_failed_detail">OCR couldn’t read this photo (%1$s). Manual calculation is still available below.</string>
     <string name="values_found_no_items">Found receipt totals but no item rows. Continue to enter what each person ordered.</string>
     <string name="no_values_found">No receipt values were recognized. Your manual fields were kept; enter any missing amounts below.</string>
+    <string name="no_text_found">No printed text was found. Keep the receipt flat, fill the frame, and try again—or use the manual bill fields below.</string>
     <string name="camera_failed">Couldn’t open the camera: %1$s</string>
     <plurals name="items_found">
         <item quantity="one">Found %1$d item. Review and assign it below.</item>

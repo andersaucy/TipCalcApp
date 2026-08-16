@@ -30,6 +30,7 @@ public final class ReceiptParser {
     public static Result parse(String rawText) {
         Result result = new Result();
         String pendingName = null;
+        String pendingTotal = null;
         int pendingQuantity = 1;
         for (String raw : rawText.split("\\r?\\n")) {
             String line = raw.trim().replaceAll("\\s+", " ");
@@ -37,20 +38,43 @@ public final class ReceiptParser {
             String lower = line.toLowerCase(Locale.US).replaceFirst("^[^a-z0-9]+", "");
             Matcher money = MONEY.matcher(line);
             boolean hasMoney = money.find();
-            if (lower.startsWith("subtotal") && hasMoney) {
+            boolean subtotalLabel = lower.matches("^sub\\s*total\\b.*");
+            boolean taxLabel = lower.matches("^(?:sales\\s+)?tax\\b.*");
+            if (subtotalLabel && hasMoney) {
                 result.subtotal = amount(money.group(1));
+                pendingName = null;
+                pendingTotal = null;
+                pendingQuantity = 1;
+                continue;
+            }
+            if (taxLabel && hasMoney) {
+                result.tax = amount(money.group(1));
+                pendingName = null;
+                pendingTotal = null;
+                pendingQuantity = 1;
+                continue;
+            }
+            if ((subtotalLabel || taxLabel) && !hasMoney) {
+                pendingTotal = subtotalLabel ? "subtotal" : "tax";
                 pendingName = null;
                 pendingQuantity = 1;
                 continue;
             }
-            if (lower.matches("^(tax|sales tax).*" ) && hasMoney) {
-                result.tax = amount(money.group(1));
-                pendingName = null;
-                pendingQuantity = 1;
+            if (hasMoney && pendingTotal != null) {
+                if (pendingTotal.equals("subtotal")) result.subtotal = amount(money.group(1));
+                else result.tax = amount(money.group(1));
+                pendingTotal = null;
                 continue;
             }
             if (lower.matches("^(tip|gratuity|total|balance).*")) {
                 pendingName = null;
+                pendingTotal = null;
+                pendingQuantity = 1;
+                continue;
+            }
+            if (isMetadata(lower, line)) {
+                pendingName = null;
+                pendingTotal = null;
                 pendingQuantity = 1;
                 continue;
             }
@@ -68,7 +92,7 @@ public final class ReceiptParser {
                 for (int i = 0; i < pendingQuantity; i++) result.items.add(new Item(pendingName, unit));
                 pendingName = null;
                 pendingQuantity = 1;
-            } else if (!hasMoney && !lower.matches(".*(server|check|guest|ordered|visa|credit|time|sale|input).*")) {
+            } else if (!hasMoney) {
                 Matcher quantity = Pattern.compile("^(\\d+)\\s+(.+)$").matcher(line);
                 pendingQuantity = quantity.matches() ? Integer.parseInt(quantity.group(1)) : 1;
                 pendingName = line.replaceFirst("^\\d+\\s+", "");
@@ -82,5 +106,11 @@ public final class ReceiptParser {
 
     private static BigDecimal amount(String value) {
         return new BigDecimal(value.replace(",", "").replace(' ', '.'));
+    }
+
+    private static boolean isMetadata(String lower, String line) {
+        return lower.matches(".*\\b(server|check|guest|ordered|visa|credit|time|sale|input|transaction|approved|auth)\\b.*")
+                || line.contains("/") || line.contains(":")
+                || lower.matches(".*\\b(st|street|ave|avenue|road|rd|suite|ste|ny|new york)\\b.*\\d.*");
     }
 }

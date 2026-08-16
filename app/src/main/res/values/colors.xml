@@ -9,5 +9,6 @@
     <color name="money_paper">#FFFCF4</color>
     <color name="money_line">#D7D0BF</color>
     <color name="money_line_strong">#A9A18F</color>
+    <color name="money_error">#A63A32</color>
     <color name="white">#FFFFFF</color>
 </resources>
