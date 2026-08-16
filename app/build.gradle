@@ -2,6 +2,14 @@ plugins {
     id 'com.android.application'
 }
 
+def configuredVersionCode = providers.gradleProperty('releaseVersionCode').orNull
+def configuredVersionName = providers.gradleProperty('releaseVersionName').orNull
+def releaseStorePath = System.getenv('ANDROID_KEYSTORE_FILE')
+def releaseStorePassword = System.getenv('ANDROID_KEYSTORE_PASSWORD')
+def releaseKeyAlias = System.getenv('ANDROID_KEY_ALIAS')
+def releaseKeyPassword = System.getenv('ANDROID_KEY_PASSWORD')
+def hasReleaseSigning = releaseStorePath && releaseStorePassword && releaseKeyAlias && releaseKeyPassword
+
 android {
     namespace 'com.tiptip.andersaucy.tipcalculator'
     compileSdk 36
@@ -10,8 +18,8 @@ android {
         applicationId 'com.tiptip.andersaucy.tipcalculator'
         minSdk 23
         targetSdk 36
-        versionCode 7
-        versionName '2.5-fair-split'
+        versionCode configuredVersionCode ? configuredVersionCode.toInteger() : 8
+        versionName configuredVersionName ?: '2.6-github-updates'
 
         // Share a single modern-device APK instead of packaging ML Kit for every CPU type.
         ndk {
@@ -19,6 +27,17 @@ android {
         }
 
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            release {
+                storeFile file(releaseStorePath)
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+            }
+        }
     }
 
     buildTypes {
@@ -32,6 +51,7 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (hasReleaseSigning) signingConfig signingConfigs.release
         }
     }
 
