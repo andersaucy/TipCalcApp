@@ -10,10 +10,9 @@ those defaults with each diner’s actual pre-tax order subtotal. The app then
 allocates tax and tip proportionally and shows each person's orders, tax, tip,
 and final amount.
 
-This repository began as an Android learning project roughly a decade ago. The
-current portfolio checkpoint preserves that history while demonstrating a
-modern Android build, a compact responsive interface, testable domain logic,
-defensive input handling, and currency-safe allocation.
+The project demonstrates a modern Android build, a compact responsive
+interface, testable domain logic, defensive input handling, and currency-safe
+allocation.
 
 ## Portfolio highlights
 
@@ -58,11 +57,10 @@ are not used as inputs because the selected tip is calculated inside the app.
 
 ## Project status
 
-Version 2 modernizes the original Android learning project with AndroidX,
-Material 3 components, a DayNight money-inspired theme, Java 17, Gradle 9.4.1,
-and Android Gradle Plugin 9.2. It targets Android API 36 while supporting
-devices back to Android 6.0 (API 23). The proportional split dynamically creates
-one order-subtotal field for every diner.
+Version 2 uses AndroidX, Material 3 components, a DayNight money-inspired
+theme, Java 17, Gradle 9.4.1, and Android Gradle Plugin 9.2. It targets Android
+API 36 while supporting devices back to Android 6.0 (API 23). The proportional
+split dynamically creates one order-subtotal field for every diner.
 
 ## Experimental receipt OCR and roadmap
 
