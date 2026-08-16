@@ -9,26 +9,16 @@ public final class BillCalculator {
 
     private BillCalculator() { }
 
-    public static BigDecimal sharedChargePerPerson(BigDecimal subtotal,
-                                                    BigDecimal tax,
-                                                    BigDecimal tipPercent,
-                                                    int people) {
+    public static BigDecimal billTotal(BigDecimal subtotal,
+                                       BigDecimal tax,
+                                       BigDecimal tipPercent) {
         requireNonNegative(subtotal, "Subtotal");
         requireNonNegative(tax, "Tax");
         requireNonNegative(tipPercent, "Tip percentage");
-        if (people < 1) {
-            throw new IllegalArgumentException("Number of people must be at least 1");
-        }
 
-        BigDecimal tip = subtotal.multiply(tipPercent).divide(ONE_HUNDRED);
-        return tip.add(tax)
-                .divide(BigDecimal.valueOf(people), 2, RoundingMode.HALF_UP);
-    }
-
-    public static BigDecimal dinerTotal(BigDecimal itemTotal, BigDecimal sharedCharge) {
-        requireNonNegative(itemTotal, "Item total");
-        requireNonNegative(sharedCharge, "Shared charge");
-        return itemTotal.add(sharedCharge).setScale(2, RoundingMode.HALF_UP);
+        BigDecimal tip = subtotal.multiply(tipPercent)
+                .divide(ONE_HUNDRED, 2, RoundingMode.HALF_UP);
+        return subtotal.add(tax).add(tip).setScale(2, RoundingMode.HALF_UP);
     }
 
     private static void requireNonNegative(BigDecimal value, String label) {

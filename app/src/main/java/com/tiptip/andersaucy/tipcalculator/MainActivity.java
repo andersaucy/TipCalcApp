@@ -15,14 +15,20 @@ import java.math.BigDecimal;
 import java.text.NumberFormat;
 
 public class MainActivity extends AppCompatActivity {
-    public static final String EXTRA_MESSAGE = "com.tiptip.andersaucy.tipcalculator.ADD";
+    public static final String EXTRA_SUBTOTAL = "com.tiptip.andersaucy.tipcalculator.SUBTOTAL";
+    public static final String EXTRA_TAX = "com.tiptip.andersaucy.tipcalculator.TAX";
+    public static final String EXTRA_TIP_PERCENT = "com.tiptip.andersaucy.tipcalculator.TIP_PERCENT";
+    public static final String EXTRA_PEOPLE = "com.tiptip.andersaucy.tipcalculator.PEOPLE";
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        final BigDecimal[] values = {new BigDecimal("18"), BigDecimal.ZERO};
+        final BigDecimal[] values = {new BigDecimal("18"), BigDecimal.ZERO, BigDecimal.ZERO};
+        final int[] peopleValue = {0};
         final NumberFormat currencyFormat = NumberFormat.getCurrencyInstance();
+        findViewById(R.id.scanReceiptButton).setOnClickListener(v ->
+                startActivity(new Intent(this, ReceiptScanActivity.class)));
         RadioGroup tipSelect = (RadioGroup) findViewById(R.id.tipSelect);
         tipSelect.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
             @Override
@@ -40,6 +46,7 @@ public class MainActivity extends AppCompatActivity {
         Button calcBtn = (Button) findViewById(R.id.calculate_button);
         final TextView instruction = (TextView) findViewById(R.id.instruction);
         final Button next = (Button) findViewById(R.id.secondActivityBtn);
+        final View resultCard = findViewById(R.id.resultCard);
 
         calcBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -53,10 +60,11 @@ public class MainActivity extends AppCompatActivity {
                 final String subtotalString = subtotalText.getText().toString().trim();
                 final String taxString = taxText.getText().toString().trim();
 
-                if (peopleString.isEmpty() || subtotalString.isEmpty() || taxString.isEmpty()){
+                if (peopleString.isEmpty() || subtotalString.isEmpty()){
                     resultText.setText("");
                     instruction.setVisibility(View.INVISIBLE);
                     next.setVisibility(View.GONE);
+                    resultCard.setVisibility(View.GONE);
                     Toast.makeText(getApplicationContext(), getResources().getString(R.string.no_input),
                             Toast.LENGTH_LONG).show();
                 }
@@ -64,16 +72,32 @@ public class MainActivity extends AppCompatActivity {
                     try {
                         int people = Integer.parseInt(peopleString);
                         BigDecimal subtotal = new BigDecimal(subtotalString);
-                        BigDecimal tax = new BigDecimal(taxString);
-                        values[1] = BillCalculator.sharedChargePerPerson(
-                                subtotal, tax, values[0], people);
-                        resultText.setText(currencyFormat.format(values[1]));
+                        BigDecimal tax = taxString.isEmpty() ? BigDecimal.ZERO : new BigDecimal(taxString);
+                        if (people < 1 || people > 12) throw new IllegalArgumentException(getString(R.string.people_range));
+                        values[1] = subtotal;
+                        values[2] = tax;
+                        peopleValue[0] = people;
+                        BigDecimal[] equalWeights = new BigDecimal[people];
+                        for (int i = 0; i < people; i++) equalWeights[i] = BigDecimal.ONE;
+                        ReceiptSplitCalculator.Split equalSplit = ReceiptSplitCalculator.split(
+                                subtotal, tax, values[0], equalWeights);
+                        StringBuilder result = new StringBuilder();
+                        for (int i = 0; i < people; i++) {
+                            if (i > 0) result.append('\n');
+                            result.append(getString(R.string.person_total_line,
+                                    (char) ('A' + i), currencyFormat.format(equalSplit.totals[i])));
+                        }
+                        resultText.setText(result.toString());
+                        instruction.setText(getString(R.string.equal_starting_point,
+                                currencyFormat.format(equalSplit.grandTotal)));
                         instruction.setVisibility(View.VISIBLE);
                         next.setVisibility(View.VISIBLE);
+                        resultCard.setVisibility(View.VISIBLE);
                     } catch (IllegalArgumentException exception) {
                         resultText.setText("");
                         instruction.setVisibility(View.INVISIBLE);
                         next.setVisibility(View.GONE);
+                        resultCard.setVisibility(View.GONE);
                         Toast.makeText(getApplicationContext(), exception.getMessage(),
                                 Toast.LENGTH_LONG).show();
                     }
@@ -85,7 +109,10 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(getApplicationContext(), SecondActivity.class);
-                intent.putExtra(EXTRA_MESSAGE, values[1].toPlainString());
+                intent.putExtra(EXTRA_SUBTOTAL, values[1].toPlainString());
+                intent.putExtra(EXTRA_TAX, values[2].toPlainString());
+                intent.putExtra(EXTRA_TIP_PERCENT, values[0].toPlainString());
+                intent.putExtra(EXTRA_PEOPLE, peopleValue[0]);
                 startActivity(intent);
             }
         });
