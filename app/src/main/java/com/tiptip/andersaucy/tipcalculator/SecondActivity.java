@@ -1,15 +1,15 @@
 package com.tiptip.andersaucy.tipcalculator;
 
-import android.graphics.Color;
 import android.os.Bundle;
-import android.support.v7.app.AppCompatActivity;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AppCompatActivity;
+
+import java.math.BigDecimal;
 import java.text.NumberFormat;
-import java.util.Locale;
 
 public class SecondActivity extends AppCompatActivity {
 
@@ -18,17 +18,15 @@ public class SecondActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_second);
 
-        final NumberFormat dollarFormat = NumberFormat.getCurrencyInstance(Locale.US);
+        final NumberFormat currencyFormat = NumberFormat.getCurrencyInstance();
 
         if (getIntent().hasExtra("com.tiptip.andersaucy.tipcalculator.ADD")){
 
-            EditText addText = (EditText) findViewById(R.id.addText);
-            addText.setKeyListener(null);
-            addText.setTextColor(Color.rgb(133, 187, 101));
+            TextView addText = (TextView) findViewById(R.id.addText);
 
             String text = getIntent().getExtras().getString("com.tiptip.andersaucy.tipcalculator.ADD");
-            final double addend = Double.parseDouble(text);
-            addText.setText(dollarFormat.format(addend));
+            final BigDecimal sharedCharge = new BigDecimal(text);
+            addText.setText(currencyFormat.format(sharedCharge));
 
             Button addBtn = (Button) findViewById(R.id.addBtn);
             addBtn.setOnClickListener(new View.OnClickListener() {
@@ -40,19 +38,27 @@ public class SecondActivity extends AppCompatActivity {
                     EditText a4Text = (EditText) findViewById(R.id.a4);
                     TextView paymentText = (TextView) findViewById(R.id.payAmount);
 
-                    final String[] inputVal = {a1Text.getText().toString(),
-                                                a2Text.getText().toString(),
-                                                a3Text.getText().toString(),
-                                                a4Text.getText().toString()};
-                    double sum = 0.00;
-                    for (int i = 0; i < inputVal.length; i++){
-                        if (!inputVal[i].isEmpty()){
-                            sum += Double.parseDouble(inputVal[i]);
+                    final String[] inputVal = {a1Text.getText().toString().trim(),
+                                                a2Text.getText().toString().trim(),
+                                                a3Text.getText().toString().trim(),
+                                                a4Text.getText().toString().trim()};
+                    BigDecimal itemTotal = BigDecimal.ZERO;
+                    try {
+                        for (String input : inputVal) {
+                            if (!input.isEmpty()) {
+                                BigDecimal item = new BigDecimal(input);
+                                if (item.signum() < 0) {
+                                    throw new IllegalArgumentException(getString(R.string.negative_amount));
+                                }
+                                itemTotal = itemTotal.add(item);
+                            }
                         }
+                        BigDecimal payment = BillCalculator.dinerTotal(itemTotal, sharedCharge);
+                        paymentText.setText(currencyFormat.format(payment));
+                    } catch (IllegalArgumentException exception) {
+                        paymentText.setText("");
+                        paymentText.setError(exception.getMessage());
                     }
-                    double payment = sum + addend;
-                    paymentText.setTextColor(Color.rgb(133, 187, 101));
-                    paymentText.setText(dollarFormat.format(payment));
                 }
             });
         }
